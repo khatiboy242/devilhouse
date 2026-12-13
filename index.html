@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEVIL HOUSE — Website Prototype | Baswa, Dausa, Jaipur & Delhi NCR</title>
+  <style>
+    :root {
+      --bg: #07120E;
+      --navy: #0B1120;
+      --emerald: #0E2B21;
+      --gold: #D4AF37;
+      --mint: #2EEA8A;
+      --ivory: #F8F3EA;
+      --muted: rgba(248, 243, 234, 0.74);
+      --border: rgba(212, 175, 55, 0.34);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ivory);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; }
+
+    .header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 17, 32, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+    }
+    .header-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .crest {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: #0A0A0A; border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-name { color: var(--gold); font-size: 19px; font-weight: 800; letter-spacing: 0.6px; }
+    .brand-meta { font-size: 11px; color: var(--muted); }
+    .nav-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-pill {
+      padding: 8px 13px; border-radius: 10px;
+      background: transparent; border: 1px solid rgba(255,255,255,0.14);
+      color: var(--ivory); font-size: 12px; font-weight: 600;
+    }
+    .nav-pill.active, .nav-pill:hover {
+      background: rgba(212, 175, 55, 0.16); border-color: var(--gold); color: var(--gold);
+    }
+    .btn-gold {
+      background: var(--gold); color: #07120E; border: none;
+      border-radius: 10px; padding: 8px 14px; font-size: 12px; font-weight: 800;
+    }
+    .btn-mint {
+      background: var(--emerald); color: var(--mint);
+      border: 1px solid rgba(46, 234, 138, 0.45);
+      border-radius: 10px; padding: 8px 14px; font-size: 12px; font-weight: 700;
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06); color: var(--ivory);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px; padding: 8px 14px; font-size: 12px; font-weight: 600;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 18px; }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    .hero {
+      background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.16), transparent 45%),
+                  linear-gradient(145deg, #0B1120 0%, #0E2B21 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px; margin-bottom: 22px;
+    }
+    .hero-tag {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(46, 234, 138, 0.14); color: var(--mint);
+      border: 1px solid rgba(46, 234, 138, 0.35); font-size: 11px; font-weight: 700; margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 25px; line-height: 1.25; font-weight: 800; margin-bottom: 6px; }
+    .hero-sub { color: var(--gold); font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+    .search-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+    .input, .select {
+      height: 42px; padding: 0 13px; border-radius: 12px;
+      background: #07120E; border: 1px solid rgba(255,255,255,0.18);
+      color: var(--ivory); font-size: 13px;
+    }
+    .input { flex: 1; min-width: 180px; }
+
+    .sec-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 20px 0 14px; flex-wrap: wrap; gap: 8px;
+    }
+    .sec-head h2, .sec-head h3 { color: var(--gold); font-size: 18px; font-weight: 800; }
+    .sec-head span { color: var(--mint); font-size: 12px; font-weight: 600; }
+
+    .prop-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px; margin-bottom: 22px;
+    }
+    .prop-card {
+      background: var(--navy); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .prop-img-wrap { position: relative; height: 170px; background: #0E2B21; }
+    .prop-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .prop-badges {
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; gap: 6px;
+    }
+    .badge-gold {
+      background: var(--gold); color: #07120E; font-size: 10px; font-weight: 800;
+      padding: 4px 9px; border-radius: 999px;
+    }
+    .badge-type {
+      background: rgba(7, 18, 14, 0.88); color: var(--mint);
+      border: 1px solid rgba(46, 234, 138, 0.4); font-size: 10px; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px;
+    }
+    .prop-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .prop-price-row { display: flex; justify-content: space-between; align-items: center; }
+    .prop-price { color: var(--gold); font-size: 18px; font-weight: 800; }
+    .prop-area { color: var(--mint); font-size: 12px; font-weight: 700; }
+    .prop-title { font-size: 15px; font-weight: 700; }
+    .prop-loc { font-size: 12px; color: var(--muted); }
+    .wa-box {
+      background: #07120E; border: 1px solid rgba(46,234,138,0.35);
+      border-radius: 10px; padding: 8px 10px; font-size: 12px; color: var(--mint);
+    }
+    .prop-actions { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+    .prop-actions button { flex: 1; }
+
+    .glass-panel {
+      background: var(--navy); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px; margin-bottom: 20px;
+    }
+    .tab-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 9px 13px; border-radius: 10px;
+      background: #07120E; border: 1px solid rgba(255,255,255,0.14);
+      color: var(--ivory); font-size: 12px; font-weight: 600;
+    }
+    .tab-btn.active { background: var(--gold); color: #07120E; border-color: var(--gold); font-weight: 800; }
+
+    .dash-top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+      background: var(--emerald); border: 1px solid rgba(46, 234, 138, 0.35);
+      border-radius: 14px; padding: 14px; margin-bottom: 14px;
+    }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px; margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: #07120E; border: 1px solid rgba(212,175,55,0.28);
+      border-radius: 14px; padding: 12px;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); }
+    .kpi-val { font-size: 17px; font-weight: 800; color: var(--gold); margin-top: 4px; }
+    .kpi-sub { font-size: 11px; color: var(--mint); margin-top: 2px; }
+
+    .feature-box {
+      background: #07120E; border: 1px solid rgba(46,234,138,0.35);
+      border-radius: 16px; padding: 16px; margin-bottom: 18px;
+    }
+    .drone-box {
+      background: #07120E; border: 1px solid rgba(212,175,55,0.45);
+      border-radius: 16px; padding: 16px; margin-bottom: 18px;
+    }
+    .form-grid-3 {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px; margin-bottom: 10px;
+    }
+    .angle-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px; margin: 10px 0 12px;
+    }
+    .angle-card {
+      background: var(--navy); border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 12px; padding: 8px; text-align: center;
+    }
+    .angle-card img {
+      width: 100%; height: 95px; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 6px;
+    }
+    .angle-card span { font-size: 11px; font-weight: 700; color: var(--gold); }
+
+    .agent-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .agent-card {
+      background: #0B1120; border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 14px; padding: 13px;
+    }
+    .agent-name { color: var(--mint); font-size: 13px; font-weight: 800; }
+    .agent-desc { font-size: 12px; color: var(--muted); margin: 5px 0 10px; }
+
+    .rank-table-wrap { overflow-x: auto; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td {
+      padding: 9px 10px; text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    th { color: var(--gold); background: #0B1120; }
+
+    .footer {
+      background: #0A0A0A; border-top: 1px solid rgba(255,255,255,0.12);
+      padding: 24px 18px; text-align: center; font-size: 12px; color: var(--muted);
+    }
+    .footer strong { color: var(--gold); font-size: 14px; display: block; margin-bottom: 6px; }
+    .footer-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 10px; }
+    .footer-links button {
+      background: none; border: none; color: var(--mint); text-decoration: underline; font-size: 12px;
+    }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 60;
+      background: rgba(0, 0, 0, 0.84); align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      max-width: 520px; width: 100%; background: var(--navy);
+      border: 1.5px solid var(--gold); border-radius: 18px; padding: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.75); max-height: 92vh; overflow-y: auto;
+    }
+    .verso-badge {
+      display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 1px;
+      padding: 3px 9px; border-radius: 999px;
+      background: rgba(212,175,55,0.16); color: var(--gold); border: 1px solid rgba(212,175,55,0.4);
+      margin-bottom: 6px;
+    }
+    .demo-box {
+      background: #07120E; border: 1px solid rgba(46,234,138,0.35);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px;
+    }
+    .form-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .form-field label { font-size: 12px; color: var(--muted); }
+    .policy-check-row {
+      display: flex; align-items: flex-start; gap: 9px;
+      background: #07120E; border: 1px solid rgba(212,175,55,0.28);
+      border-radius: 12px; padding: 10px 12px; margin: 10px 0 12px; font-size: 12px;
+    }
+    .policy-check-row input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--gold); cursor: pointer; }
+    .err-msg { color: #FF7A7A; font-size: 12px; margin-bottom: 8px; min-height: 16px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="crest">
+          <svg viewBox="0 0 64 64" width="28" height="28">
+            <path d="M12 22 L18 10 L26 18 L32 8 L38 18 L46 10 L52 22 Z" fill="#D4AF37"/>
+            <path d="M14 14 C8 10, 7 18, 13 20" stroke="#D4AF37" stroke-width="2.5" fill="none"/>
+            <path d="M50 14 C56 10, 57 18, 51 20" stroke="#D4AF37" stroke-width="2.5" fill="none"/>
+            <path d="M20 34 L32 24 L44 34 V50 H20 Z" stroke="#D4AF37" stroke-width="2.5" fill="rgba(212,175,55,0.18)"/>
+            <rect x="29" y="39" width="6" height="11" fill="#D4AF37"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">DEVIL HOUSE</div>
+          <div class="brand-meta">Founder: Khati242 • Baswa, Dausa, Rajasthan</div>
+        </div>
+      </div>
+
+      <nav class="nav-group">
+        <button type="button" class="nav-pill active" id="nav-explore" onclick="switchView('explore', this)">Explore</button>
+        <button type="button" class="nav-pill" id="nav-reels" onclick="switchView('reels', this)">Geo Reels</button>
+        <button type="button" class="nav-pill" id="nav-dash" onclick="switchView('dash', this)">Dashboard</button>
+        <button type="button" class="nav-pill" id="nav-harvay" onclick="switchView('harvay', this)">Harvay AI</button>
+        <button type="button" class="btn-mint" id="headerAuthBtn" onclick="openVersoPopup('login')">Login / Signup</button>
+        <button type="button" class="btn-gold" id="langBtn" onclick="toggleLanguage()">हिंदी</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- EXPLORE VIEW -->
+    <section id="view-explore" class="view-section active">
+      <div class="hero">
+        <span class="hero-tag">NH-248A • Delhi-Mumbai Expressway • Jaipur-Delhi • WhatsApp Direct Connect</span>
+        <h1 id="heroTitle">Verified Land, Plots &amp; Luxury Homes in Baswa, Dausa, Jaipur &amp; Delhi NCR</h1>
+        <div class="hero-sub">Smart deals for smart peoples • WhatsApp-Only Seller Connect for Buyers</div>
+        <div class="search-bar">
+          <input type="text" id="searchInput" class="input" oninput="renderExplore()" placeholder="Search Baswa, Dausa, Jaipur, Delhi, NH-248A, DME..." />
+          <select id="typeFilter" class="select" onchange="renderExplore()">
+            <option value="All">All Categories</option>
+            <option value="Agriculture">Agriculture (Bigha / Acre)</option>
+            <option value="Plot">Plot (Gaj / Sq.Ft)</option>
+            <option value="Buy">Villa / Residence</option>
+            <option value="Rent">Commercial / Lease</option>
+          </select>
+          <button type="button" class="btn-gold" onclick="resetSearch()">Show All</button>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 id="verifiedHeading">DEVIL HOUSE Ranked Properties</h2>
+        <span id="exploreCount">Loading...</span>
+      </div>
+      <div class="prop-grid" id="exploreGrid"></div>
+    </section>
+
+    <!-- GEO REELS VIEW -->
+    <section id="view-reels" class="view-section">
+      <div class="sec-head">
+        <h2>Geo-Tagged Walkthroughs &amp; AI Drone Ads</h2>
+        <span>GPS Verified • Baswa, Dausa, Jaipur &amp; Delhi</span>
+      </div>
+      <div class="prop-grid" id="reelsGrid"></div>
+    </section>
+
+    <!-- ISOLATED ROLE DASHBOARD VIEW -->
+    <section id="view-dash" class="view-section">
+      <div class="sec-head">
+        <h2 id="dashMainHeading">Customer / Buyer Dashboard</h2>
+        <span id="dashCorridorBadge">AI Ledger &amp; Rank Engine</span>
+      </div>
+
+      <div class="glass-panel">
+        <!-- Role tabs are hidden when locked to a non-founder role (such as Customer/Buyer) -->
+        <div class="tab-row" id="roleSwitcherRow">
+          <button type="button" class="tab-btn active" id="roleTab-buyer" onclick="switchRoleDashboard('buyer')">Customer / Buyer</button>
+          <button type="button" class="tab-btn" id="roleTab-owner" onclick="switchRoleDashboard('owner')">Property Owner</button>
+          <button type="button" class="tab-btn" id="roleTab-broker" onclick="switchRoleDashboard('broker')">Broker / Dealer</button>
+          <button type="button" class="tab-btn" id="roleTab-builder" onclick="switchRoleDashboard('builder')">Builder</button>
+          <button type="button" class="tab-btn" id="roleTab-founder" onclick="switchRoleDashboard('founder')">Founder &amp; AI Agents</button>
+        </div>
+
+        <div class="dash-top-bar">
+          <div>
+            <div id="dashRoleTitle" style="font-size:17px; font-weight:800; color:var(--mint);">Customer / Buyer Dashboard</div>
+            <div id="dashAuthStatus" style="font-size:12px; color:var(--ivory); margin-top:2px;"></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-gold" onclick="openVersoPopup('login')">VERSO Login</button>
+            <button type="button" class="btn-mint" onclick="openVersoPopup('signup')">VERSO Signup</button>
+            <button type="button" class="btn-ghost" id="logoutBtn" style="display:none;" onclick="logoutCurrentSession()">Logout</button>
+          </div>
+        </div>
+
+        <div id="dashSummaryText" style="font-size:13px; color:var(--muted); margin-bottom:14px;"></div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid" id="roleKpiGrid"></div>
+
+        <!-- Broker / Dealer Lead Plan Box (Only for Broker/Dealer) -->
+        <div class="feature-box" id="brokerPlanBox" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div style="font-size:15px; font-weight:800; color:var(--mint);">Broker / Property Dealer Lead Plans</div>
+            <span id="activeBrokerPlanTag" style="font-size:12px; color:var(--gold); font-weight:700;">Active Plan: Starter (5 Leads/mo)</span>
+          </div>
+          <div class="form-grid-3">
+            <select id="brokerPlanSelect" class="select" onchange="applyBrokerPlan()">
+              <option value="starter">Starter Plan — 5 Verified Leads / mo (Max 3 Brokers/Lead)</option>
+              <option value="growth">Growth Corridor Plan — 15 Verified Leads / mo (Baswa/Dausa/Jaipur)</option>
+              <option value="pro">Prime NCR &amp; DME Plan — 40 Verified Leads / mo (Priority Routing)</option>
+            </select>
+            <button type="button" class="btn-mint" style="height:42px;" onclick="assignNextBrokerLead()">Receive Next Plan Lead</button>
+            <button type="button" class="btn-gold" style="height:42px;" onclick="runLedgerAgent()">AI Ledger Check</button>
+          </div>
+          <div id="brokerLeadsList" style="margin-top:8px; font-size:12px; color:var(--ivory);"></div>
+        </div>
+
+        <!-- Add New Property Form (Owner, Broker, Builder, Founder — NOT Buyer) -->
+        <div class="feature-box" id="addPropertyBox" style="display:none;">
+          <div style="font-size:15px; font-weight:800; color:var(--mint); margin-bottom:10px;">+ Add New Property</div>
+          <div class="form-grid-3">
+            <input type="text" id="newPropTitle" class="input" placeholder="Property Title (e.g. Baswa Bypass Plot)" />
+            <input type="text" id="newPropLoc" class="input" placeholder="Location (e.g. Baswa, Dausa • NH-248A)" />
+            <select id="newPropType" class="select">
+              <option value="Plot">Plot (Gaj / Sq.Ft)</option>
+              <option value="Agriculture">Agriculture (Bigha / Acre)</option>
+              <option value="Buy">Villa / Residence</option>
+              <option value="Rent">Commercial / Lease</option>
+            </select>
+          </div>
+          <div class="form-grid-3">
+            <input type="text" id="newPropPrice" class="input" placeholder="Price (e.g. ₹92.00 L)" />
+            <input type="text" id="newPropArea" class="input" placeholder="Area (e.g. 500 Gaj)" />
+            <input type="text" id="newPropWa" class="input" placeholder="WhatsApp No (e.g. +91 98290 11223)" />
+          </div>
+          <button type="button" class="btn-gold" style="height:40px;" onclick="addNewPropertyForRole()">Publish &amp; Compute Rank</button>
+          <div id="addPropMsg" style="font-size:12px; color:var(--mint); margin-top:6px; min-height:16px;"></div>
+        </div>
+
+        <!-- Rank & Boost Boost-Up Table (Shown for Owner, Broker, Builder, Founder — NOT Buyer) -->
+        <div class="feature-box" id="rankBoostBox" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <div style="font-size:15px; font-weight:800; color:var(--gold);">Live Property Rank &amp; Boost Plan Engine</div>
+            <span style="font-size:11px; color:var(--mint);">Higher Boost Score = Top Rank #1</span>
+          </div>
+          <div class="rank-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Property</th>
+                  <th>Role</th>
+                  <th>Boost Score</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="rankTableBody"></tbody>
+            </table>
+          </div>
+          <div id="boostMsg" style="font-size:12px; color:var(--mint);"></div>
+        </div>
+
+        <!-- Dedicated AI Drone Cinematic Ad Video Section (Owner, Broker, Builder, Founder — NOT Buyer) -->
+        <div class="drone-box" id="droneAdBox" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div style="font-size:15px; font-weight:800; color:var(--gold);">AI Drone Cinematic Ad Video Studio (Dedicated Plan)</div>
+            <span style="font-size:11px; color:var(--mint);">Dedicated AI Drone Video Agent</span>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin-top:4px;">
+            Select 3 distinct angle photos (Aerial Drone Orbit, Front Elevation / Plot Boundary, Surroundings &amp; Highway Access) + choose Drone Ad Plan to generate a cinematic script &amp; storyboard via our dedicated AI Drone Video Agent.
+          </p>
+
+          <div class="angle-grid">
+            <div class="angle-card">
+              <img id="angleImg1" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80" alt="Angle 1 Aerial" />
+              <span>Angle 1: Aerial Drone View</span>
+              <input type="text" id="angleUrl1" class="input" style="height:32px; font-size:11px; margin-top:6px; margin-bottom:0;" value="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80" onchange="updateAnglePreview()" />
+            </div>
+            <div class="angle-card">
+              <img id="angleImg2" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80" alt="Angle 2 Front / Plot" />
+              <span>Angle 2: Front / Plot Angle</span>
+              <input type="text" id="angleUrl2" class="input" style="height:32px; font-size:11px; margin-top:6px; margin-bottom:0;" value="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80" onchange="updateAnglePreview()" />
+            </div>
+            <div class="angle-card">
+              <img id="angleImg3" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80" alt="Angle 3 Road & Surround" />
+              <span>Angle 3: Road &amp; Surround</span>
+              <input type="text" id="angleUrl3" class="input" style="height:32px; font-size:11px; margin-top:6px; margin-bottom:0;" value="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80" onchange="updateAnglePreview()" />
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <select id="dronePropSelect" class="select"></select>
+            <select id="dronePlanSelect" class="select">
+              <option value="Drone Lite (₹1,499 + 18% GST) — 20s Vertical Reel + 3 Angles">Drone Lite (₹1,499 + 18% GST) — 20s Reel</option>
+              <option value="Drone Pro (₹2,999 + 18% GST) — 45s Cinematic + Hindi/EN VO">Drone Pro (₹2,999 + 18% GST) — 45s Cinematic</option>
+              <option value="Drone Royal 4K (₹4,999 + 18% GST) — 60s Master + Top Rank Boost">Drone Royal 4K (₹4,999 + 18% GST) — 60s + Boost</option>
+            </select>
+            <button type="button" class="btn-gold" style="height:42px;" onclick="generateDroneVideoPlan()">Generate AI Drone Ad</button>
+          </div>
+          <div id="droneVideoOutput" style="background:#0B1120; border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:12px; font-size:12px; color:var(--ivory);">
+            <strong>AI Drone Video Agent:</strong> Ready to stitch 3 angles into a cinematic property ad.
+          </div>
+        </div>
+
+        <!-- AI Agents Ledger & Audit Console (Founder view) -->
+        <div class="drone-box" id="aiAgentsBox" style="display:none;">
+          <div style="font-size:15px; font-weight:800; color:var(--gold); margin-bottom:6px;">DEVIL HOUSE AI Agents — Lekha Jokha (Ledger &amp; Audit)</div>
+          <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+            Your AI agents track buyer property counts, WhatsApp-only buyer access, owner ranking &amp; boosts, broker lead quotas, and 3-angle AI Drone Video jobs.
+          </div>
+          <div class="agent-grid" id="aiAgentsCards"></div>
+          <div id="aiLedgerLog" style="margin-top:12px; background:#0B1120; border:1px solid rgba(46,234,138,0.3); border-radius:12px; padding:12px; font-size:12px; color:var(--mint);">
+            <strong>AI Lekha Jokha Ledger:</strong> All buyer counts, WhatsApp-only routes, rank positions, broker leads, and drone ad orders are logged here.
+          </div>
+        </div>
+
+        <!-- Properties List -->
+        <div class="sec-head" style="margin-top:6px;">
+          <h3 id="dashPropsTitle" style="margin:0;">Properties in Dashboard</h3>
+          <span id="dashPropsCount"></span>
+        </div>
+        <div class="prop-grid" id="dashPropertyGrid"></div>
+      </div>
+    </section>
+
+    <!-- HARVAY AI VIEW -->
+    <section id="view-harvay" class="view-section">
+      <div class="sec-head">
+        <h2>Harvay AI Support Desk (9:00 AM – 6:00 PM IST)</h2>
+        <span>WhatsApp-Only Buyer Routing</span>
+      </div>
+      <div class="glass-panel">
+        <div id="chatHistory" style="background:#07120E; border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:14px; margin-bottom:12px; min-height:110px; font-size:13px;">
+          <p style="color:var(--mint);"><strong>Harvay AI:</strong> Namaste! Ask about Baswa, Dausa, Jaipur, Delhi NCR, WhatsApp seller connect, Rank Boost plans, or AI Drone Ads.</p>
+        </div>
+        <div class="search-bar">
+          <input type="text" id="harvayInput" class="input" placeholder="Type your question in Hindi or English..." />
+          <button type="button" class="btn-gold" onclick="sendHarvay()">Send Message</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>DEVIL HOUSE • Founder: Khati242 • Registered HQ: Baswa, Dausa, Rajasthan</strong>
+    <div>Smart deals for smart peoples • WhatsApp-Only Buyer Contact • AI Drone Ads • 18% GST • support@devilhouse.in</div>
+    <div class="footer-links">
+      <button type="button" onclick="openPolicy('Privacy Policy')">Privacy Policy</button>
+      <button type="button" onclick="openPolicy('Terms & Conditions')">Terms &amp; Conditions</button>
+      <button type="button" onclick="openPolicy('Refund & Cancellation Policy')">Refund Policy</button>
+    </div>
+  </footer>
+
+  <!-- VERSO LOGIN / SIGNUP POPUP (7 SECONDS AFTER LOAD) -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+        <div>
+          <span class="verso-badge">VERSO GATEWAY</span>
+          <div id="modalHeading" style="color:var(--gold); font-size:17px; font-weight:800;">VERSO Login / Signup</div>
+        </div>
+        <button type="button" class="btn-ghost" onclick="closeModal()">Later</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    var currentLang = "en";
+    var currentRole = "buyer";
+    var lockedRole = null; // Prevents revealing other role dashboards after single-role login
+    var versoShownOnce = false;
+    var activeSession = null;
+
+    var brokerPlanQuotas = {
+      starter: { name: "Starter Plan (5 Leads/mo • Max 3 Brokers)", limit: 5 },
+      growth:  { name: "Growth Corridor Plan (15 Leads/mo • Max 3 Brokers)", limit: 15 },
+      pro:     { name: "Prime NCR & DME Plan (40 Leads/mo • Max 2 Brokers)", limit: 40 }
+    };
+    var currentBrokerPlan = "starter";
+    var brokerAssignedLeads = [
+      "Lead #L-901: Buyer looking for 500 Gaj plot near NH-248A Baswa (Shared with 2/3 dealers)",
+      "Lead #L-902: Investor for 2 Acre land near Dausa DME link (Shared with 2/3 dealers)"
+    ];
+
+    var aiLedgerEntries = [
+      "AI Ledger Init: Buyer mode active — only total property count & WhatsApp-only seller numbers exposed.",
+      "AI Rank Engine: Ranked all active listings by Boost Score.",
+      "AI Drone Agent: Ready for 3-angle photo-to-cinematic-drone video generation."
+    ];
+
+    var demoCredentials = {
+      buyer:   { id: "buyer.demo@devilhouse.in",   pass: "Buyer@123",   name: "Customer / Buyer (Demo)" },
+      owner:   { id: "owner.demo@devilhouse.in",   pass: "Owner@123",   name: "Suresh Owner (Demo)" },
+      broker:  { id: "broker.demo@devilhouse.in",  pass: "Dealer@123",  name: "Vikram Dealer (Demo)" },
+      builder: { id: "builder.demo@devilhouse.in", pass: "Builder@123", name: "Arjun Builder (Demo)" },
+      founder: { id: "khati242@devilhouse.in",     pass: "Devil@242",   name: "Khati242 (Founder)" }
+    };
+
+    var allProperties = [
+      {
+        id: "DH-101", ownerType: "owner", boostScore: 65,
+        titleEn: "NH-248A Highway Farm & Plot", titleHi: "NH-248A हाईवे फार्म और प्लॉट",
+        loc: "Baswa / Dausa • NH-248A", type: "Agriculture", price: "₹1.85 Cr", area: "4.5 Bigha",
+        whatsapp: "+91 98290 10101", geo: "27.1476° N, 76.6281° E",
+        img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "DH-102", ownerType: "builder", boostScore: 80,
+        titleEn: "Delhi-Mumbai Expressway Prime Parcel", titleHi: "दिल्ली-मुंबई एक्सप्रेसवे प्राइम पार्सल",
+        loc: "Dausa • DME Interchange", type: "Plot", price: "₹2.40 Cr", area: "2.2 Acre",
+        whatsapp: "+91 98290 10102", geo: "26.8932° N, 76.3365° E",
+        img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "DH-103", ownerType: "owner", boostScore: 50,
+        titleEn: "Jaipur-Delhi Corridor Royal Villa", titleHi: "जयपुर-दिल्ली कॉरिडोर रॉयल विला",
+        loc: "Jaipur • Ajmer Road", type: "Buy", price: "₹1.45 Cr", area: "355 Gaj",
+        whatsapp: "+91 98290 10103", geo: "26.9124° N, 75.7873° E",
+        img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "DH-104", ownerType: "broker", boostScore: 72,
+        titleEn: "Baswa Main Station Corner Plot", titleHi: "बसवा मेन स्टेशन कॉर्नर प्लॉट",
+        loc: "Baswa, Dausa • Station Rd", type: "Plot", price: "₹68.00 L", area: "420 Gaj",
+        whatsapp: "+91 98290 10104", geo: "27.1489° N, 76.6295° E",
+        img: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "DH-105", ownerType: "broker", boostScore: 55,
+        titleEn: "Delhi NCR Commercial Floor", titleHi: "दिल्ली NCR कमर्शियल फ्लोर",
+        loc: "Delhi • NCR", type: "Rent", price: "₹95,000/mo", area: "2,100 Sq.Ft",
+        whatsapp: "+91 98290 10105", geo: "28.6139° N, 77.2090° E",
+        img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "DH-106", ownerType: "owner", boostScore: 40,
+        titleEn: "Baswa Bandikui Link Farm Acre", titleHi: "बसवा बांदीकुई लिंक फार्म एकड़",
+        loc: "Baswa / Dausa • Link Road", type: "Agriculture", price: "₹1.25 Cr", area: "2.0 Acre",
+        whatsapp: "+91 98290 10106", geo: "27.0467° N, 76.5712° E",
+        img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    function logAiEvent(msg) {
+      aiLedgerEntries.unshift("[" + new Date().toLocaleTimeString() + "] " + msg);
+      if (aiLedgerEntries.length > 8) aiLedgerEntries.pop();
+    }
+
+    function getRankedProperties() {
+      return allProperties.slice().sort(function(a, b) { return b.boostScore - a.boostScore; });
+    }
+
+    function getRankOfProperty(propId) {
+      var ranked = getRankedProperties();
+      for (var i = 0; i < ranked.length; i++) {
+        if (ranked[i].id === propId) return i + 1;
+      }
+      return ranked.length;
+    }
+
+    function switchView(viewName, btn) {
+      var sections = document.querySelectorAll(".view-section");
+      var pills = document.querySelectorAll(".nav-pill");
+      for (var i = 0; i < sections.length; i++) sections[i].classList.remove("active");
+      for (var j = 0; j < pills.length; j++) pills[j].classList.remove("active");
+      var target = document.getElementById("view-" + viewName);
+      if (target) target.classList.add("active");
+      if (btn) btn.classList.add("active");
+      if (viewName === "dash") renderRoleDashboard();
+    }
+
+    function switchRoleDashboard(roleKey) {
+      if (lockedRole && lockedRole !== "founder" && roleKey !== lockedRole) return;
+      currentRole = roleKey;
+      var keys = ["buyer", "owner", "broker", "builder", "founder"];
+      for (var i = 0; i < keys.length; i++) {
+        var el = document.getElementById("roleTab-" + keys[i]);
+        if (el) el.classList.toggle("active", keys[i] === roleKey);
+      }
+      renderRoleDashboard();
+    }
+
+    function updateAuthUI() {
+      var statusEl = document.getElementById("dashAuthStatus");
+      var logoutEl = document.getElementById("logoutBtn");
+      var headerBtn = document.getElementById("headerAuthBtn");
+      var switcherEl = document.getElementById("roleSwitcherRow");
+
+      // Strictly hide other role dashboards when logged in as non-founder role (such as buyer)
+      switcherEl.style.display = (lockedRole && lockedRole !== "founder") ? "none" : "flex";
+
+      if (activeSession && activeSession.role === currentRole) {
+        statusEl.textContent = activeSession.mode + " Active: " + activeSession.name + " • Only " + currentRole.toUpperCase() + " Dashboard Visible";
+        logoutEl.style.display = "inline-block";
+        headerBtn.textContent = currentRole.toUpperCase() + " Dash";
+      } else {
+        var dem = demoCredentials[currentRole];
+        statusEl.textContent = "Isolated " + currentRole.toUpperCase() + " View • Demo: " + dem.id + " / " + dem.pass;
+        logoutEl.style.display = "none";
+        headerBtn.textContent = "Login / Signup";
+      }
+    }
+
+    function logoutCurrentSession() {
+      activeSession = null;
+      lockedRole = null;
+      currentRole = "buyer";
+      updateAuthUI();
+      renderRoleDashboard();
+    }
+
+    function openVersoPopup(mode) {
+      var isSignup = mode === "signup";
+      var r = lockedRole && lockedRole !== "founder" ? lockedRole : currentRole;
+      var dem = demoCredentials[r];
+      document.getElementById("modalHeading").textContent = (isSignup ? "VERSO Signup" : "VERSO Login") + " — DEVIL HOUSE";
+      document.getElementById("modalBody").innerHTML =
+        "<div style='display:flex; gap:8px; margin-bottom:12px;'>" +
+          "<button type='button' class='" + (!isSignup ? "btn-gold" : "btn-ghost") + "' style='flex:1; height:36px;' onclick='openVersoPopup(\"login\")'>Login</button>" +
+          "<button type='button' class='" + (isSignup ? "btn-gold" : "btn-ghost") + "' style='flex:1; height:36px;' onclick='openVersoPopup(\"signup\")'>Signup</button>" +
+        "</div>" +
+        "<div class='form-field'><label>Select Account Role</label>" +
+          "<select id='versoRoleSelect' class='select' style='width:100%;' onchange='syncDemoHint()'>" +
+            "<option value='buyer'" + (r === "buyer" ? " selected" : "") + ">Customer / Buyer (Only Buyer Dashboard • WhatsApp-Only Seller Nos)</option>" +
+            "<option value='owner'" + (r === "owner" ? " selected" : "") + ">Property Owner (All Owners' Listings + Live Rank & Boost + AI Drone Ad)</option>" +
+            "<option value='broker'" + (r === "broker" ? " selected" : "") + ">Broker / Property Dealer (Plan Leads + Rank Boost + AI Drone Ad)</option>" +
+            "<option value='builder'" + (r === "builder" ? " selected" : "") + ">Builder (Project Listings + Rank Boost + AI Drone Ad)</option>" +
+            "<option value='founder'" + (r === "founder" ? " selected" : "") + ">Founder & AI Agents (Lekha Jokha Ledger)</option>" +
+          "</select>" +
+        "</div>" +
+        "<div class='demo-box'>" +
+          "<div><strong>Demo ID:</strong> <span id='demoIdText'>" + dem.id + "</span></div>" +
+          "<div><strong>Demo Password:</strong> <span id='demoPassText'>" + dem.pass + "</span></div>" +
+        "</div>" +
+        "<div class='form-field'><label>Login ID / Mobile / Email</label><input type='text' id='versoContact' class='input' value='" + dem.id + "' /></div>" +
+        "<div class='form-field'><label>Password</label><input type='password' id='versoPass' class='input' value='" + dem.pass + "' /></div>" +
+        "<label class='policy-check-row' for='privacyConfirmBox'>" +
+          "<input type='checkbox' id='privacyConfirmBox' />" +
+          "<span><strong>Privacy Policy — I confirm</strong> acceptance of DEVIL HOUSE Privacy Policy &amp; WhatsApp-only buyer rules.</span>" +
+        "</label>" +
+        "<div class='err-msg' id='versoError'></div>" +
+        "<button type='button' class='btn-gold' style='width:100%; height:42px;' onclick='submitVersoAuth(\"" + (isSignup ? "Signup" : "Login") + "\")'>Continue to Dashboard</button>";
+      document.getElementById("infoModal").classList.add("open");
+    }
+
+    function syncDemoHint() {
+      var sel = document.getElementById("versoRoleSelect").value;
+      var dem = demoCredentials[sel];
+      document.getElementById("demoIdText").textContent = dem.id;
+      document.getElementById("demoPassText").textContent = dem.pass;
+      document.getElementById("versoContact").value = dem.id;
+      document.getElementById("versoPass").value = dem.pass;
+    }
+
+    function submitVersoAuth(mode) {
+      if (!document.getElementById("privacyConfirmBox").checked) {
+        document.getElementById("versoError").textContent = "Please check 'Privacy Policy — I confirm'.";
+        return;
+      }
+      var r = document.getElementById("versoRoleSelect").value;
+      var dem = demoCredentials[r];
+      var idVal = (document.getElementById("versoContact").value || "").trim() || dem.id;
+      activeSession = { role: r, name: dem.name, id: idVal, mode: mode };
+      currentRole = r;
+      lockedRole = r === "founder" ? null : r;
+      logAiEvent(mode + " by " + r.toUpperCase() + " (" + idVal + ")");
+      closeModal();
+      switchView("dash", document.getElementById("nav-dash"));
+      renderRoleDashboard();
+    }
+
+    function addNewPropertyForRole() {
+      if (currentRole === "buyer") return;
+      var title = (document.getElementById("newPropTitle").value || "").trim();
+      var loc = (document.getElementById("newPropLoc").value || "").trim();
+      var tp = document.getElementById("newPropType").value;
+      var pr = (document.getElementById("newPropPrice").value || "").trim();
+      var ar = (document.getElementById("newPropArea").value || "").trim();
+      var wa = (document.getElementById("newPropWa").value || "").trim() || "+91 98290 10199";
+      var msgEl = document.getElementById("addPropMsg");
+
+      if (!title || !loc || !pr || !ar) {
+        msgEl.style.color = "#FF7A7A";
+        msgEl.textContent = "Please fill Title, Location, Price, and Area.";
+        return;
+      }
+
+      var targetOwner = currentRole === "founder" ? "owner" : currentRole;
+      var newId = "DH-" + (101 + allProperties.length);
+      allProperties.push({
+        id: newId, ownerType: targetOwner, boostScore: 52,
+        titleEn: title, titleHi: title, loc: loc, type: tp, price: pr, area: ar,
+        whatsapp: wa, geo: "27.1476° N, 76.6281° E",
+        img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80"
+      });
+
+      document.getElementById("newPropTitle").value = "";
+      document.getElementById("newPropLoc").value = "";
+      document.getElementById("newPropPrice").value = "";
+      document.getElementById("newPropArea").value = "";
+      document.getElementById("newPropWa").value = "";
+      var rk = getRankOfProperty(newId);
+      msgEl.style.color = "#2EEA8A";
+      msgEl.textContent = "Published (" + newId + ") at Current Rank #" + rk + ". Use Boost Plan to reach Rank #1!";
+      logAiEvent("New property " + newId + " added by " + targetOwner.toUpperCase() + " (Rank #" + rk + ")");
+
+      renderExplore();
+      renderReels();
+      renderRoleDashboard();
+    }
+
+    function boostPropertyRank(propId, addPoints, planLabel) {
+      for (var i = 0; i < allProperties.length; i++) {
+        if (allProperties[i].id === propId) {
+          allProperties[i].boostScore += addPoints;
+          var newRank = getRankOfProperty(propId);
+          document.getElementById("boostMsg").textContent =
+            "Applied " + planLabel + " on " + propId + " (+ " + addPoints + " Boost Score) → Current Rank #" + newRank;
+          logAiEvent("Boost '" + planLabel + "' applied to " + propId + " → Rank #" + newRank);
+          break;
+        }
+      }
+      renderExplore();
+      renderReels();
+      renderRoleDashboard();
+    }
+
+    function applyBrokerPlan() {
+      currentBrokerPlan = document.getElementById("brokerPlanSelect").value;
+      document.getElementById("activeBrokerPlanTag").textContent = "Active Plan: " + brokerPlanQuotas[currentBrokerPlan].name;
+      logAiEvent("Broker selected " + brokerPlanQuotas[currentBrokerPlan].name);
+    }
+
+    function assignNextBrokerLead() {
+      var quota = brokerPlanQuotas[currentBrokerPlan];
+      if (brokerAssignedLeads.length >= quota.limit) {
+        document.getElementById("brokerLeadsList").innerHTML =
+          "<span style='color:#FF7A7A;'>Monthly lead cap (" + quota.limit + ") reached for " + quota.name + ". Upgrade plan for more leads.</span>";
+        return;
+      }
+      var n = 900 + brokerAssignedLeads.length + 1;
+      var newLead = "Lead #L-" + n + ": Verified inquiry in Baswa/Dausa/NCR under " + quota.name;
+      brokerAssignedLeads.unshift(newLead);
+      logAiEvent("Assigned " + newLead);
+      renderBrokerLeadsBox();
+    }
+
+    function renderBrokerLeadsBox() {
+      var el = document.getElementById("brokerLeadsList");
+      if (!el) return;
+      var h = "<strong>Assigned Plan Leads (" + brokerAssignedLeads.length + " / " + brokerPlanQuotas[currentBrokerPlan].limit + "):</strong><ul style='margin-top:6px; padding-left:18px;'>";
+      for (var i = 0; i < brokerAssignedLeads.length; i++) {
+        h += "<li style='margin-bottom:4px;'>" + brokerAssignedLeads[i] + "</li>";
+      }
+      h += "</ul>";
+      el.innerHTML = h;
+    }
+
+    function updateAnglePreview() {
+      var u1 = document.getElementById("angleUrl1").value.trim();
+      var u2 = document.getElementById("angleUrl2").value.trim();
+      var u3 = document.getElementById("angleUrl3").value.trim();
+      if (u1) document.getElementById("angleImg1").src = u1;
+      if (u2) document.getElementById("angleImg2").src = u2;
+      if (u3) document.getElementById("angleImg3").src = u3;
+    }
+
+    function generateDroneVideoPlan() {
+      var propId = document.getElementById("dronePropSelect").value;
+      var planTxt = document.getElementById("dronePlanSelect").value;
+      var out = document.getElementById("droneVideoOutput");
+      out.innerHTML =
+        "<strong style='color:var(--mint);'>AI Drone Video Agent Job Created:</strong> Property <strong>" + propId +
+        "</strong> | Plan: <strong>" + planTxt + "</strong><br/>" +
+        "3-Angle Sequence: [1] Aerial Orbit Establishing Shot → [2] Front/Plot Boundary Pan → [3] Highway/Neighborhood Access Pull-Back.<br/>" +
+        "Status: Queued for AI Cinematic Render + 18% GST Invoice.";
+      logAiEvent("Drone Video Job queued for " + propId + " under " + planTxt);
+    }
+
+    function runLedgerAgent() {
+      var ranked = getRankedProperties();
+      var summary = "AI Ledger Audit: " + allProperties.length + " total properties | Top Ranked: " + ranked[0].id + " (Rank #1, Score " + ranked[0].boostScore + ") | Buyer WhatsApp-Only Mode: Active.";
+      logAiEvent(summary);
+      var logEl = document.getElementById("aiLedgerLog");
+      if (logEl) {
+        logEl.innerHTML = "<strong>AI Lekha Jokha Ledger:</strong><br/>" + aiLedgerEntries.join("<br/>");
+      }
+    }
+
+    function renderAiAgentsSection() {
+      var agents = [
+        { name: "Buyer Count & WhatsApp Agent", desc: "Tracks total properties shown to Customer/Buyer and enforces WhatsApp-only seller numbers." },
+        { name: "Owner Rank & Boost Agent", desc: "Calculates live rank (#1, #2...) for every listing and applies Boost Plans." },
+        { name: "Broker Lead Quota Agent", desc: "Allocates leads strictly per Broker/Dealer plan with max 2–3 dealer cap." },
+        { name: "AI Drone Cinematic Video Agent", desc: "Processes 3-angle property photos + Drone Plan into cinematic video ad jobs." }
+      ];
+      var html = "";
+      for (var i = 0; i < agents.length; i++) {
+        html +=
+          '<div class="agent-card">' +
+            '<div class="agent-name">' + agents[i].name + '</div>' +
+            '<div class="agent-desc">' + agents[i].desc + '</div>' +
+            '<button type="button" class="btn-mint" style="width:100%; height:34px;" onclick="runLedgerAgent()">Audit Now</button>' +
+          '</div>';
+      }
+      document.getElementById("aiAgentsCards").innerHTML = html;
+      document.getElementById("aiLedgerLog").innerHTML = "<strong>AI Lekha Jokha Ledger:</strong><br/>" + aiLedgerEntries.join("<br/>");
+    }
+
+    function openWhatsAppBuyer(prop) {
+      var msg = encodeURIComponent("Namaste, I saw property " + prop.id + " (" + prop.titleEn + ") on DEVIL HOUSE.");
+      window.open("https://wa.me/" + prop.whatsapp.replace(/[^0-9]/g, "") + "?text=" + msg, "_blank", "noopener");
+      logAiEvent("Buyer WhatsApp connect triggered for " + prop.id + " (" + prop.whatsapp + ")");
+    }
+
+    function cardHtml(p, isReel) {
+      var title = currentLang === "hi" ? p.titleHi : p.titleEn;
+      var rank = getRankOfProperty(p.id);
+      return (
+        '<article class="prop-card">' +
+          '<div class="prop-img-wrap">' +
+            '<img src="' + p.img + '" alt="' + p.titleEn + '" loading="lazy" />' +
+            '<div class="prop-badges">' +
+              '<span class="badge-gold">Rank #' + rank + ' • ' + p.id + '</span>' +
+              '<span class="badge-type">' + (isReel ? p.geo : p.type) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="prop-body">' +
+            '<div>' +
+              '<div class="prop-price-row">' +
+                '<span class="prop-price">' + p.price + '</span>' +
+                '<span class="prop-area">' + p.area + '</span>' +
+              '</div>' +
+              '<div class="prop-title" style="margin-top:6px;">' + title + '</div>' +
+              '<div class="prop-loc" style="margin-top:4px;">' + p.loc + '</div>' +
+              '<div class="wa-box" style="margin-top:8px;">WhatsApp Only: <strong>' + p.whatsapp + '</strong></div>' +
+            '</div>' +
+            '<div class="prop-actions">' +
+              '<button type="button" class="btn-gold" onclick=\'openWhatsAppBuyer(' + JSON.stringify(p) + ')\'>WhatsApp Only</button>' +
+              '<button type="button" class="btn-mint" onclick="switchView(\'reels\', document.getElementById(\'nav-reels\'))">Geo Reel</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }
+
+    function renderExplore() {
+      var q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      var tp = document.getElementById("typeFilter").value;
+      var ranked = getRankedProperties();
+      var html = "";
+      var count = 0;
+      for (var i = 0; i < ranked.length; i++) {
+        var p = ranked[i];
+        var title = currentLang === "hi" ? p.titleHi : p.titleEn;
+        var okText = !q || title.toLowerCase().indexOf(q) !== -1 || p.loc.toLowerCase().indexOf(q) !== -1;
+        var okType = tp === "All" || p.type === tp;
+        if (okText && okType) {
+          count++;
+          html += cardHtml(p, false);
+        }
+      }
+      document.getElementById("exploreCount").textContent = count + " Properties Available";
+      document.getElementById("exploreGrid").innerHTML = html || '<div class="glass-panel">No matching property found.</div>';
+    }
+
+    function renderReels() {
+      var ranked = getRankedProperties();
+      var html = "";
+      for (var i = 0; i < ranked.length; i++) html += cardHtml(ranked[i], true);
+      document.getElementById("reelsGrid").innerHTML = html;
+    }
+
+    function renderRoleDashboard() {
+      updateAuthUI();
+      var ranked = getRankedProperties();
+      var isBuyer = currentRole === "buyer";
+      var isOwner = currentRole === "owner";
+      var isBroker = currentRole === "broker";
+      var isBuilder = currentRole === "builder";
+      var isFounder = currentRole === "founder";
+
+      document.getElementById("dashMainHeading").textContent = isBuyer
+        ? "Customer / Buyer Dashboard"
+        : (currentRole.toUpperCase() + " Dashboard");
+
+      if (isBuyer) {
+        document.getElementById("dashRoleTitle").textContent = "Customer / Buyer Dashboard — All App & Website Properties";
+        document.getElementById("dashSummaryText").textContent =
+          "Only Customer/Buyer dashboard is shown. You can see all " + ranked.length + " properties available on the app & website, and connect with sellers via WhatsApp only.";
+        document.getElementById("roleKpiGrid").innerHTML =
+          '<div class="kpi-card"><div class="kpi-label">Total Properties on App & Web</div><div class="kpi-val">' + ranked.length + ' Properties</div><div class="kpi-sub">All Live Listings Shown Below</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">Seller Contact Mode</div><div class="kpi-val">WhatsApp Only</div><div class="kpi-sub">Direct Verified WhatsApp</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">AI Ledger Shield</div><div class="kpi-val">Active</div><div class="kpi-sub">Tracked by DEVIL HOUSE AI</div></div>';
+      } else if (isOwner) {
+        var myOwnerProps = ranked.filter(function(p) { return p.ownerType === "owner"; });
+        var bestRank = myOwnerProps.length ? Math.min.apply(null, myOwnerProps.map(function(p) { return getRankOfProperty(p.id); })) : "-";
+        document.getElementById("dashRoleTitle").textContent = "Property Owner Dashboard — All Owners' Listings & Live Rank";
+        document.getElementById("dashSummaryText").textContent =
+          "View all property owners' listings below, check your exact listing rank, use Boost Plans to reach Rank #1, or order an AI Drone Cinematic Ad Video.";
+        document.getElementById("roleKpiGrid").innerHTML =
+          '<div class="kpi-card"><div class="kpi-label">Your Best Listing Rank</div><div class="kpi-val">Rank #' + bestRank + '</div><div class="kpi-sub">Out of ' + ranked.length + ' Total Listings</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">All Owners\' Listings</div><div class="kpi-val">' + ranked.filter(function(p) { return p.ownerType === "owner"; }).length + ' Owner Props</div><div class="kpi-sub">All Shown Below</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">AI Drone Ad Studio</div><div class="kpi-val">3-Angle Ready</div><div class="kpi-sub">Dedicated Drone Plan</div></div>';
+      } else if (isBroker) {
+        var qObj = brokerPlanQuotas[currentBrokerPlan];
+        document.getElementById("dashRoleTitle").textContent = "Broker / Property Dealer Dashboard — Plan Leads & Boost";
+        document.getElementById("dashSummaryText").textContent =
+          "Receive leads based on your active plan (" + qObj.name + "), boost property rank, and generate 3-angle AI Drone Cinematic Ad Videos.";
+        document.getElementById("roleKpiGrid").innerHTML =
+          '<div class="kpi-card"><div class="kpi-label">Active Lead Plan</div><div class="kpi-val">' + brokerAssignedLeads.length + ' / ' + qObj.limit + ' Leads</div><div class="kpi-sub">' + qObj.name + '</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">Dealer Properties</div><div class="kpi-val">' + ranked.filter(function(p) { return p.ownerType === "broker"; }).length + ' Listings</div><div class="kpi-sub">Rank & Boost Enabled</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">AI Drone Video</div><div class="kpi-val">3 Angles</div><div class="kpi-sub">Dedicated Ad Plan</div></div>';
+      } else if (isBuilder) {
+        document.getElementById("dashRoleTitle").textContent = "Builder Dashboard — Project Rank & AI Drone Ad Studio";
+        document.getElementById("dashSummaryText").textContent =
+          "Publish builder properties, track current rank, apply Boost Plans, and create 3-angle AI Drone Cinematic Ad Videos.";
+        document.getElementById("roleKpiGrid").innerHTML =
+          '<div class="kpi-card"><div class="kpi-label">Builder Listings</div><div class="kpi-val">' + ranked.filter(function(p) { return p.ownerType === "builder"; }).length + ' Projects</div><div class="kpi-sub">Live Rank Tracked</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">Boost Engine</div><div class="kpi-val">Top #1 Ready</div><div class="kpi-sub">Instant Rank Recalc</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">AI Drone Video</div><div class="kpi-val">3 Angles</div><div class="kpi-sub">Dedicated Ad Plan</div></div>';
+      } else {
+        document.getElementById("dashRoleTitle").textContent = "Founder & AI Agents Ledger (Khati242 — Baswa, Dausa)";
+        document.getElementById("dashSummaryText").textContent =
+          "Full AI lekha-jokha across Buyer WhatsApp routing, Owner rankings, Broker plan leads, and AI Drone Cinematic Ad Videos.";
+        document.getElementById("roleKpiGrid").innerHTML =
+          '<div class="kpi-card"><div class="kpi-label">Total Catalog</div><div class="kpi-val">' + ranked.length + ' Properties</div><div class="kpi-sub">All Corridors</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">AI Agents</div><div class="kpi-val">4 Active</div><div class="kpi-sub">Full Lekha Jokha</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">Drone Ad Studio</div><div class="kpi-val">Active</div><div class="kpi-sub">3-Angle Pipeline</div></div>';
+      }
+
+      document.getElementById("brokerPlanBox").style.display = (isBroker || isFounder) ? "block" : "none";
+      document.getElementById("addPropertyBox").style.display = (!isBuyer) ? "block" : "none";
+      document.getElementById("rankBoostBox").style.display = (!isBuyer) ? "block" : "none";
+      document.getElementById("droneAdBox").style.display = (!isBuyer) ? "block" : "none";
+      document.getElementById("aiAgentsBox").style.display = isFounder ? "block" : "none";
+
+      if (isBroker || isFounder) renderBrokerLeadsBox();
+      if (isFounder) renderAiAgentsSection();
+
+      // Populate Drone Property Selector & Rank Table
+      var droneSel = document.getElementById("dronePropSelect");
+      var rankBody = document.getElementById("rankTableBody");
+      var dOpts = "";
+      var rRows = "";
+      for (var i = 0; i < ranked.length; i++) {
+        var item = ranked[i];
+        var rk = i + 1;
+        dOpts += '<option value="' + item.id + '">' + item.id + ' — ' + item.titleEn + ' (Rank #' + rk + ')</option>';
+        rRows +=
+          '<tr>' +
+            '<td><strong>#' + rk + '</strong></td>' +
+            '<td>' + item.id + ' • ' + item.titleEn + '</td>' +
+            '<td>' + item.ownerType.toUpperCase() + '</td>' +
+            '<td>' + item.boostScore + ' pts</td>' +
+            '<td>' +
+              '<button type="button" class="btn-mint" style="padding:5px 9px; font-size:11px; margin-right:5px;" onclick="boostPropertyRank(\'' + item.id + '\', 20, \'Silver Boost ₹499\')">Boost +20 (₹499)</button>' +
+              '<button type="button" class="btn-gold" style="padding:5px 9px; font-size:11px;" onclick="boostPropertyRank(\'' + item.id + '\', 50, \'Gold Top Rank ₹999\')">Top Boost +50 (₹999)</button>' +
+            '</td>' +
+          '</tr>';
+      }
+      droneSel.innerHTML = dOpts;
+      rankBody.innerHTML = rRows;
+
+      // Filter properties shown in dashboard list:
+      // - Buyer: ALL app/website properties
+      // - Owner: ALL property owners' listings (so owner sees own + other owners' listings & ranks)
+      // - Broker / Builder: their own listings
+      // - Founder: all listings
+      var visibleList = ranked.filter(function(p) {
+        if (isBuyer || isFounder) return true;
+        if (isOwner) return p.ownerType === "owner";
+        return p.ownerType === currentRole;
+      });
+
+      var gridHtml = "";
+      for (var j = 0; j < visibleList.length; j++) {
+        gridHtml += cardHtml(visibleList[j], false);
+      }
+      document.getElementById("dashPropsTitle").textContent = isBuyer
+        ? "All Properties on App & Website (Customer / Buyer View)"
+        : (isOwner ? "All Property Owners' Listings (Ranked)" : ("My " + currentRole.toUpperCase() + " Listings"));
+      document.getElementById("dashPropsCount").textContent = visibleList.length + " Properties";
+      document.getElementById("dashPropertyGrid").innerHTML = gridHtml;
+    }
+
+    function resetSearch() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("typeFilter").value = "All";
+      renderExplore();
+    }
+
+    function openPolicy(title) {
+      document.getElementById("modalHeading").textContent = title;
+      document.getElementById("modalBody").innerHTML = "<p style='font-size:13px; line-height:1.6;'><strong>DEVIL HOUSE</strong> (Founder: Khati242, HQ: Baswa, Dausa, Rajasthan) — WhatsApp-only buyer contact; AI ledger tracking; Rank Boost plans; 3-angle AI Drone Cinematic Ad plans; 18% GST invoicing; support@devilhouse.in.</p>";
+      document.getElementById("infoModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("infoModal").classList.remove("open");
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "hi" : "en";
+      document.getElementById("langBtn").textContent = currentLang === "en" ? "हिंदी" : "English";
+      document.getElementById("heroTitle").textContent = currentLang === "en"
+        ? "Verified Land, Plots & Luxury Homes in Baswa, Dausa, Jaipur & Delhi NCR"
+        : "बसवा, दौसा, जयपुर और दिल्ली NCR में सत्यापित ज़मीन, प्लॉट और लक्ज़री मकान";
+      renderExplore();
+      renderReels();
+      renderRoleDashboard();
+    }
+
+    function sendHarvay() {
+      var inp = document.getElementById("harvayInput");
+      var msg = (inp.value || "").trim();
+      if (!msg) return;
+      var hr = new Date().getHours();
+      var open = hr >= 9 && hr < 18;
+      var reply = open
+        ? "Logged by Baswa/Dausa desk with WhatsApp-only buyer routing & AI ledger sync."
+        : "Support is closed (9 AM – 6 PM IST). Harvay queued your message for 9:00 AM priority reply.";
+      var box = document.getElementById("chatHistory");
+      box.innerHTML += "<p style='margin-top:8px;'><strong>You:</strong> " + msg + "</p>";
+      box.innerHTML += "<p style='margin-top:4px; color:var(--mint);'><strong>Harvay AI:</strong> " + reply + "</p>";
+      inp.value = "";
+    }
+
+    renderExplore();
+    renderReels();
+    renderRoleDashboard();
+
+    // Open VERSO popup 7 seconds after website loads
+    setTimeout(function() {
+      if (!versoShownOnce) {
+        versoShownOnce = true;
+        openVersoPopup("login");
+      }
+    }, 7000);
+  </script>
+</body>
+</html>
