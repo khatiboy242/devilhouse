@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>DEVIL HOUSE — Mobile Super-App</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #07120E;
+      color: #F8F3EA;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      padding-bottom: 84px;
+    }
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 17, 32, 0.96);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .app-title { color: #D4AF37; font-size: 16px; font-weight: 800; }
+    .app-sub { font-size: 10px; color: rgba(248, 243, 234, 0.72); }
+    .lang-pill {
+      background: #D4AF37;
+      color: #07120E;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .screen { max-width: 540px; margin: 0 auto; padding: 14px; display: none; }
+    .screen.active { display: block; }
+    .search-trigger {
+      width: 100%;
+      background: #0B1120;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #F8F3EA;
+      text-align: left;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .search-badge {
+      background: #D4AF37;
+      color: #07120E;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+    .sec-title { color: #D4AF37; font-size: 15px; font-weight: 700; margin: 10px 0; }
+    .card {
+      background: #0B1120;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .price { color: #D4AF37; font-size: 16px; font-weight: 800; }
+    .unit { color: #2EEA8A; font-size: 11px; font-weight: 700; }
+    .name { font-size: 14px; font-weight: 700; margin-top: 6px; }
+    .loc { font-size: 12px; color: rgba(248, 243, 234, 0.72); margin-top: 3px; }
+    .verified {
+      display: inline-block;
+      margin-top: 8px;
+      background: #D4AF37;
+      color: #07120E;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: #0B1120;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #F8F3EA;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #0B1120;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #F8F3EA;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active { background: #D4AF37; color: #07120E; border-color: #D4AF37; }
+    .btn-full {
+      width: 100%;
+      height: 42px;
+      border-radius: 12px;
+      background: #D4AF37;
+      color: #07120E;
+      border: none;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .nav-bar {
+      position: fixed;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      max-width: 516px;
+      margin: 0 auto;
+      background: rgba(11, 17, 32, 0.97);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 999px;
+      padding: 6px 8px;
+      display: flex;
+      justify-content: space-around;
+      z-index: 40;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: rgba(248, 243, 234, 0.75);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .nav-btn.active { background: #D4AF37; color: #07120E; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <div class="app-title">DEVIL HOUSE</div>
+      <div class="app-sub">Founder: Khati242 • Baswa, Dausa, Rajasthan</div>
+    </div>
+    <button type="button" class="lang-pill" id="langToggle" onclick="switchLang()">हिंदी</button>
+  </header>
+
+  <!-- HOME TAB -->
+  <section id="tab-home" class="screen active">
+    <button type="button" class="search-trigger" onclick="goTab('search')">
+      <span id="searchPlaceholder">Search Baswa, Dausa, Jaipur, Delhi, NH-248A...</span>
+      <span class="search-badge">Search</span>
+    </button>
+    <div class="sec-title" id="homeHeading">DEVIL HOUSE Verified Properties</div>
+    <div id="homeCards"></div>
+  </section>
+
+  <!-- SEARCH TAB (Zero Blank Screen) -->
+  <section id="tab-search" class="screen">
+    <input type="text" id="liveSearch" class="input" oninput="renderSearch()" placeholder="Type Baswa, Dausa, Jaipur, Delhi, NH-248A, DME..." />
+    <div class="chips">
+      <button type="button" class="chip active" onclick="setType('All', this)">All</button>
+      <button type="button" class="chip" onclick="setType('Agriculture', this)">Agriculture</button>
+      <button type="button" class="chip" onclick="setType('Plot', this)">Plot</button>
+      <button type="button" class="chip" onclick="setType('Buy', this)">Villa/Home</button>
+      <button type="button" class="chip" onclick="setType('Rent', this)">Rent</button>
+    </div>
+    <div id="searchCards"></div>
+  </section>
+
+  <!-- REELS TAB -->
+  <section id="tab-reels" class="screen">
+    <div class="sec-title">Geo-Tagged Property Video Reels</div>
+    <div class="card">
+      <div class="row"><span class="price">₹1.85 Cr</span><span class="unit">27.1476° N, 76.6281° E</span></div>
+      <div class="name">NH-248A Highway Farm Walkthrough — Baswa / Dausa</div>
+      <div class="loc">4.5 Bigha • Live Geo-Tagged Reel Verified by DEVIL HOUSE</div>
+    </div>
+    <div class="card">
+      <div class="row"><span class="price">₹2.40 Cr</span><span class="unit">26.8932° N, 76.3365° E</span></div>
+      <div class="name">Delhi-Mumbai Expressway Prime Land Drone Tour</div>
+      <div class="loc">2.2 Acre • Dausa Corridor • Zero-Spam Masked Call</div>
+    </div>
+  </section>
+
+  <!-- HARVAY CHAT TAB -->
+  <section id="tab-chat" class="screen">
+    <div class="sec-title">Harvay AI Support (9 AM – 6 PM IST)</div>
+    <div class="card" id="chatLog" style="font-size:12px; line-height:1.6;">
+      Namaste! Ask Harvay about Baswa, Dausa, Jaipur, Delhi, NH-248A, DME, or Bigha/Acre deals.
+    </div>
+    <input type="text" id="msgBox" class="input" placeholder="Write your message to Harvay..." />
+    <button type="button" class="btn-full" onclick="sendChat()">Send Message</button>
+  </section>
+
+  <!-- PROFILE & 4 ROLE DASHBOARDS TAB -->
+  <section id="tab-profile" class="screen">
+    <div class="sec-title">4 Role Dashboards + Founder Vault (Khati242)</div>
+    <div class="chips">
+      <button type="button" class="chip active" onclick="showDashboard('buyer', this)">Buyer</button>
+      <button type="button" class="chip" onclick="showDashboard('owner', this)">Owner</button>
+      <button type="button" class="chip" onclick="showDashboard('broker', this)">Broker</button>
+      <button type="button" class="chip" onclick="showDashboard('builder', this)">Builder</button>
+      <button type="button" class="chip" onclick="showDashboard('admin', this)">Founder Khati242</button>
+    </div>
+    <div class="card" id="dashInfo" style="font-size:12px; line-height:1.6;"></div>
+    <div class="card" style="font-size:11px; color:rgba(248,243,234,0.8);">
+      <strong style="color:#D4AF37;">Legal &amp; Compliance:</strong> Privacy Policy • Terms &amp; Conditions • Refund Policy (5–7 working days for failed/duplicate payments) • support@devilhouse.in
+    </div>
+  </section>
+
+  <nav class="nav-bar">
+    <button type="button" class="nav-btn active" id="nav-home" onclick="goTab('home')">Home</button>
+    <button type="button" class="nav-btn" id="nav-search" onclick="goTab('search')">Search</button>
+    <button type="button" class="nav-btn" id="nav-reels" onclick="goTab('reels')">Reels</button>
+    <button type="button" class="nav-btn" id="nav-chat" onclick="goTab('chat')">Harvay</button>
+    <button type="button" class="nav-btn" id="nav-profile" onclick="goTab('profile')">Profile</button>
+  </nav>
+
+  <script>
+    var appLang = "en";
+    var selectedType = "All";
+    var items = [
+      { titleEn: "NH-248A Highway Farm & Plot", titleHi: "NH-248A हाईवे फार्म और प्लॉट", loc: "Baswa / Dausa • NH-248A", type: "Agriculture", price: "₹1.85 Cr", area: "4.5 Bigha", verified: true },
+      { titleEn: "Delhi-Mumbai Expressway Land", titleHi: "दिल्ली-मुंबई एक्सप्रेसवे लैंड", loc: "Dausa • DME Link", type: "Plot", price: "₹2.40 Cr", area: "2.2 Acre", verified: true },
+      { titleEn: "Jaipur-Delhi Corridor Villa", titleHi: "जयपुर-दिल्ली कॉरिडोर विला", loc: "Jaipur • Ajmer Rd", type: "Buy", price: "₹1.45 Cr", area: "355 Gaj", verified: true },
+      { titleEn: "Delhi NCR Commercial Space", titleHi: "दिल्ली NCR कमर्शियल स्पेस", loc: "Delhi • NCR", type: "Rent", price: "₹95,000/mo", area: "2,100 Sq.Ft", verified: false }
+    ];
+
+    var dashboards = {
+      buyer: "Customer / Buyer Dashboard: Saved homes, site visit requests, zero-spam masked phone calls, and Harvay 9 AM–6 PM support.",
+      owner: "Property Owner Dashboard: 1 Free listing + ₹499 / ₹999 instant boosts + 18% GST invoice.",
+      broker: "Broker / Dealer Dashboard: Agent CRM V1 + ₹699 / ₹999 / ₹1,699 plans + Exclusive Lead Wallet (max 2–3 brokers).",
+      builder: "Builder / Developer Dashboard: Project microsites + Andrew AI 3D video tours.",
+      admin: "Founder Admin V2 Vault (Khati242 • Baswa, Dausa, Rajasthan): 2FA security, 5 AI Agents (Daniel, Andrew, Marry, Harvay, Marco), Razorpay T+1 & 18% GST."
+    };
+
+    function goTab(name) {
+      var screens = document.querySelectorAll(".screen");
+      var navs = document.querySelectorAll(".nav-btn");
+      for (var i = 0; i < screens.length; i++) screens[i].classList.remove("active");
+      for (var j = 0; j < navs.length; j++) navs[j].classList.remove("active");
+      var target = document.getElementById("tab-" + name) || document.getElementById("tab-home");
+      var targetNav = document.getElementById("nav-" + name) || document.getElementById("nav-home");
+      target.classList.add("active");
+      targetNav.classList.add("active");
+      if (name === "search") renderSearch();
+    }
+
+    function switchLang() {
+      appLang = appLang === "en" ? "hi" : "en";
+      document.getElementById("langToggle").textContent = appLang === "en" ? "हिंदी" : "EN";
+      document.getElementById("homeHeading").textContent = appLang === "en"
+        ? "DEVIL HOUSE Verified Properties"
+        : "डेविल हाउस वेरिफाइड प्रॉपर्टीज़";
+      renderHome();
+      renderSearch();
+    }
+
+    function cardMarkup(p) {
+      var title = appLang === "hi" ? p.titleHi : p.titleEn;
+      return (
+        '<div class="card">' +
+          '<div class="row"><span class="price">' + p.price + '</span><span class="unit">' + p.area + '</span></div>' +
+          '<div class="name">' + title + '</div>' +
+          '<div class="loc">' + p.loc + '</div>' +
+          (p.verified ? '<span class="verified">DEVIL HOUSE Verified</span>' : '') +
+        '</div>'
+      );
+    }
+
+    function renderHome() {
+      var html = "";
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].verified) html += cardMarkup(items[i]);
+      }
+      document.getElementById("homeCards").innerHTML = html;
+    }
+
+    function setType(tp, el) {
+      selectedType = tp;
+      var chips = document.querySelectorAll("#tab-search .chip");
+      for (var i = 0; i < chips.length; i++) chips[i].classList.remove("active");
+      if (el) el.classList.add("active");
+      renderSearch();
+    }
+
+    function renderSearch() {
+      var q = (document.getElementById("liveSearch").value || "").toLowerCase().trim();
+      var html = "";
+      for (var i = 0; i < items.length; i++) {
+        var p = items[i];
+        var title = appLang === "hi" ? p.titleHi : p.titleEn;
+        var okText = !q || title.toLowerCase().indexOf(q) !== -1 || p.loc.toLowerCase().indexOf(q) !== -1;
+        var okType = selectedType === "All" || p.type === selectedType;
+        if (okText && okType) html += cardMarkup(p);
+      }
+      document.getElementById("searchCards").innerHTML = html || '<div class="card">No matching listing found.</div>';
+    }
+
+    function sendChat() {
+      var box = document.getElementById("msgBox");
+      var txt = (box.value || "").trim();
+      if (!txt) return;
+      var hr = new Date().getHours();
+      var open = hr >= 9 && hr < 18;
+      document.getElementById("chatLog").textContent = open
+        ? 'Harvay Support: Received "' + txt + '". Our Baswa/Dausa team will connect with zero-spam masked privacy.'
+        : 'Support closed, Harvay will reply at 9 AM tomorrow. Saved: "' + txt + '".';
+      box.value = "";
+    }
+
+    function showDashboard(key, el) {
+      var chips = document.querySelectorAll("#tab-profile .chip");
+      for (var i = 0; i < chips.length; i++) chips[i].classList.remove("active");
+      if (el) el.classList.add("active");
+      document.getElementById("dashInfo").textContent = dashboards[key];
+    }
+
+    renderHome();
+    renderSearch();
+    showDashboard("buyer", document.querySelector("#tab-profile .chip"));
+  </script>
+</body>
+</html>

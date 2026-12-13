@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEVIL HOUSE — Bilingual Real Estate Web Portal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #07120E;
+      color: #F8F3EA;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(11, 17, 32, 0.96);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .logo-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #0A0A0A;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { color: #D4AF37; font-size: 17px; font-weight: 800; letter-spacing: 0.5px; }
+    .brand-sub { color: rgba(248, 243, 234, 0.72); font-size: 11px; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-link { color: rgba(248, 243, 234, 0.85); text-decoration: none; font-size: 12px; font-weight: 600; }
+    .nav-link:hover { color: #D4AF37; }
+    .btn-gold {
+      background: #D4AF37;
+      color: #07120E;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-dark {
+      background: #0E2B21;
+      color: #2EEA8A;
+      border: 1px solid rgba(46, 234, 138, 0.4);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
+    .hero {
+      background: linear-gradient(155deg, #0B1120 0%, #0E2B21 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(46, 234, 138, 0.14);
+      color: #2EEA8A;
+      border: 1px solid rgba(46, 234, 138, 0.35);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 22px; line-height: 1.28; font-weight: 700; margin-bottom: 6px; }
+    .hero-sub { font-size: 13px; color: #D4AF37; font-weight: 600; margin-bottom: 12px; }
+    .search-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .input {
+      flex: 1;
+      min-width: 210px;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: #07120E;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #F8F3EA;
+      font-size: 13px;
+    }
+    .select {
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: #07120E;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #F8F3EA;
+      font-size: 13px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 12px;
+    }
+    .section-head h2 { font-size: 17px; font-weight: 700; color: #D4AF37; }
+    .section-head span { font-size: 12px; color: #2EEA8A; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: #0B1120;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .price { color: #D4AF37; font-size: 16px; font-weight: 800; }
+    .badge-verified {
+      background: #D4AF37;
+      color: #07120E;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .badge-shield {
+      background: rgba(46, 234, 138, 0.14);
+      color: #2EEA8A;
+      border: 1px solid rgba(46, 234, 138, 0.35);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .card-title { font-size: 15px; font-weight: 700; color: #F8F3EA; }
+    .card-meta { font-size: 12px; color: rgba(248, 243, 234, 0.74); }
+    .card-area { font-size: 12px; color: #2EEA8A; font-weight: 600; }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .panel {
+      background: #0B1120;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .panel h3 { color: #D4AF37; font-size: 16px; margin-bottom: 10px; }
+    .role-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .role-btn {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #07120E;
+      color: #F8F3EA;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .role-btn.active { background: #D4AF37; color: #07120E; border-color: #D4AF37; }
+    .role-box {
+      background: #0E2B21;
+      border: 1px solid rgba(46, 234, 138, 0.3);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .calc-grid label { display: block; font-size: 11px; color: rgba(248, 243, 234, 0.72); margin-bottom: 4px; }
+    .calc-grid input {
+      width: 100%;
+      height: 38px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: #07120E;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #F8F3EA;
+      font-size: 13px;
+    }
+    .emi-out {
+      background: #07120E;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0A0A0A;
+      padding: 20px 16px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(248, 243, 234, 0.78);
+    }
+    .footer strong { color: #D4AF37; display: block; margin-bottom: 6px; }
+    .legal-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
+    .legal-links button {
+      background: none;
+      border: none;
+      color: #2EEA8A;
+      text-decoration: underline;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.8);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      max-width: 480px;
+      width: 100%;
+      background: #0B1120;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 16px;
+      padding: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <div class="logo-box">
+          <svg viewBox="0 0 64 64" width="26" height="26">
+            <path d="M12 22 L18 10 L26 18 L32 8 L38 18 L46 10 L52 22 Z" fill="#D4AF37"/>
+            <path d="M14 14 C8 10, 7 18, 13 20" stroke="#D4AF37" stroke-width="2.5" fill="none"/>
+            <path d="M50 14 C56 10, 57 18, 51 20" stroke="#D4AF37" stroke-width="2.5" fill="none"/>
+            <path d="M20 34 L32 24 L44 34 V50 H20 Z" stroke="#D4AF37" stroke-width="2.5" fill="rgba(212,175,55,0.16)"/>
+            <rect x="29" y="39" width="6" height="11" fill="#D4AF37"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">DEVIL HOUSE</div>
+          <div class="brand-sub">Founder: Khati242 • Baswa, Dausa, Rajasthan</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a href="#verified" class="nav-link" id="navProps">Properties</a>
+        <a href="#dashboards" class="nav-link" id="navRoles">Dashboards</a>
+        <a href="#harvay" class="nav-link">Harvay AI</a>
+        <button type="button" class="btn-gold" id="langBtn" onclick="toggleLang()">हिंदी</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">NH-248A • Delhi-Mumbai Expressway • Jaipur-Delhi • 400+ Corridors</div>
+      <h1 id="heroHeading">Verified Land, Plots &amp; Homes in Baswa, Dausa, Jaipur &amp; Delhi NCR</h1>
+      <div class="hero-sub" id="heroTagline">Smart deals for smart peoples • सपनों का घर, एक क्लिक पर</div>
+      <div class="search-row">
+        <input type="text" id="searchInput" class="input" oninput="renderProperties()" placeholder="Search Baswa, Dausa, Jaipur, Delhi, NH-248A, DME..." />
+        <select id="typeSelect" class="select" onchange="renderProperties()">
+          <option value="All">All Types</option>
+          <option value="Agriculture">Agriculture (Bigha/Acre)</option>
+          <option value="Plot">Plot (Gaj/Sq.Ft)</option>
+          <option value="Buy">Villa / Home</option>
+          <option value="Rent">Commercial / Rent</option>
+        </select>
+        <button type="button" class="btn-dark" onclick="resetFilters()">Reset</button>
+      </div>
+    </section>
+
+    <section id="verified">
+      <div class="section-head">
+        <h2 id="verifiedHeading">DEVIL HOUSE Verified Properties</h2>
+        <span id="countText">6 Properties</span>
+      </div>
+      <div class="grid" id="propertyGrid"></div>
+    </section>
+
+    <section id="dashboards" class="two-col">
+      <div class="panel">
+        <h3 id="roleHeading">4 Role Dashboards + Founder Admin Vault</h3>
+        <div class="role-tabs">
+          <button type="button" class="role-btn active" onclick="setRole('buyer', this)">1. Buyer</button>
+          <button type="button" class="role-btn" onclick="setRole('owner', this)">2. Owner</button>
+          <button type="button" class="role-btn" onclick="setRole('broker', this)">3. Broker</button>
+          <button type="button" class="role-btn" onclick="setRole('builder', this)">4. Builder</button>
+          <button type="button" class="role-btn" onclick="setRole('admin', this)">5. Founder (Khati242)</button>
+        </div>
+        <div class="role-box" id="roleContent"></div>
+      </div>
+
+      <div class="panel">
+        <h3 id="emiHeading">Home &amp; Land EMI Calculator</h3>
+        <div class="calc-grid">
+          <div>
+            <label>Loan (₹)</label>
+            <input type="number" id="loanInput" value="5000000" oninput="calcEmi()" />
+          </div>
+          <div>
+            <label>Rate (%)</label>
+            <input type="number" id="rateInput" step="0.1" value="8.5" oninput="calcEmi()" />
+          </div>
+          <div>
+            <label>Years</label>
+            <input type="number" id="yearInput" value="20" oninput="calcEmi()" />
+          </div>
+        </div>
+        <div class="emi-out">
+          <span style="font-size:12px; color:rgba(248,243,234,0.75);">Estimated Monthly EMI</span>
+          <strong id="emiValue" style="color:#2EEA8A; font-size:17px;">₹43,391 / mo</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="harvay" class="panel" style="margin-bottom:20px;">
+      <h3>Harvay AI Support (9 AM – 6 PM IST) • Zero-Spam Desk</h3>
+      <div class="search-row" style="margin-top:8px;">
+        <input type="text" id="chatInput" class="input" placeholder="Ask about Baswa, Dausa, Jaipur, Delhi, site visits, Bigha/Acre..." />
+        <button type="button" class="btn-gold" onclick="askHarvay()">Send</button>
+      </div>
+      <div id="chatReply" style="margin-top:10px; font-size:12px; color:#2EEA8A;">
+        Namaste! Harvay Support is ready for Baswa, Dausa, Jaipur, Delhi, NH-248A &amp; DME queries.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>DEVIL HOUSE • Founder: Khati242 • Baswa, Dausa, Rajasthan</strong>
+    <div>Zero-Spam Masked Privacy • 18% GST Invoicing • Razorpay T+1 Settlement • support@devilhouse.in</div>
+    <div class="legal-links">
+      <button type="button" onclick="openLegal('Privacy Policy')">Privacy Policy</button>
+      <button type="button" onclick="openLegal('Terms & Conditions')">Terms &amp; Conditions</button>
+      <button type="button" onclick="openLegal('Refund & Cancellation Policy')">Refund Policy</button>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="legalModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong id="legalTitle" style="color:#D4AF37; font-size:15px;">Policy</strong>
+        <button type="button" class="btn-dark" onclick="closeLegal()">Close</button>
+      </div>
+      <p style="font-size:12px; line-height:1.6; color:rgba(248,243,234,0.85);">
+        DEVIL HOUSE (Founder: Khati242, Registered HQ: Baswa, Dausa, Rajasthan) protects user phone numbers with zero-spam masked routing (max 2–3 verified brokers per inquiry), issues 18% GST tax invoices, processes Razorpay T+1 settlements, and refunds failed or duplicate payments within 5–7 working days. Support: support@devilhouse.in.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    var lang = "en";
+    var listings = [
+      { titleEn: "NH-248A Highway Farm & Plot", titleHi: "NH-248A हाईवे फार्म और प्लॉट", loc: "Baswa / Dausa • NH-248A", type: "Agriculture", price: "₹1.85 Cr", area: "4.5 Bigha (~1.12 Acre)", verified: true },
+      { titleEn: "Delhi-Mumbai Expressway Land", titleHi: "दिल्ली-मुंबई एक्सप्रेसवे लैंड", loc: "Dausa • DME Link", type: "Plot", price: "₹2.40 Cr", area: "2.2 Acre (10,648 Gaj)", verified: true },
+      { titleEn: "Jaipur-Delhi Corridor Villa", titleHi: "जयपुर-दिल्ली कॉरिडोर विला", loc: "Jaipur • Vaishali / Ajmer Rd", type: "Buy", price: "₹1.45 Cr", area: "3,200 Sq.Ft (355 Gaj)", verified: true },
+      { titleEn: "Baswa Station Commercial Plot", titleHi: "बसवा स्टेशन कमर्शियल प्लॉट", loc: "Baswa, Dausa • Main Road", type: "Plot", price: "₹68.00 L", area: "420 Gaj", verified: true },
+      { titleEn: "Delhi NCR Executive Floor", titleHi: "दिल्ली NCR एग्जीक्यूटिव फ्लोर", loc: "Delhi • South/Central NCR", type: "Rent", price: "₹95,000 / mo", area: "2,100 Sq.Ft", verified: false },
+      { titleEn: "Bandikui-Dausa Industrial Acre", titleHi: "बांदीकुई-दौसा इंडस्ट्रियल एकड़", loc: "Dausa • NH-248A / DME", type: "Agriculture", price: "₹3.10 Cr", area: "3.0 Acre", verified: true }
+    ];
+
+    var roleDetails = {
+      buyer: "Customer / Buyer Dashboard: Saved properties, site visit scheduling, zero-spam masked phone calls, and Harvay AI support (9 AM–6 PM IST).",
+      owner: "Property Owner Dashboard: 1 Free listing included + instant ₹499 / ₹999 Boost packages with automatic 18% GST invoice.",
+      broker: "Broker / Dealer Dashboard: Agent Pro CRM V1, ₹699 / ₹999 / ₹1,699 plans, and Exclusive Lead Wallet (strictly max 2–3 brokers per lead).",
+      builder: "Builder / Developer Dashboard: Dedicated project microsites, RERA badge display, and Andrew AI 3D video tours.",
+      admin: "Founder Admin V2 Vault (Khati242 • Baswa, Dausa, Rajasthan): 2FA hardware security, 5 AI Agents (Daniel, Andrew, Marry, Harvay, Marco), Razorpay T+1 & 18% GST ledger."
+    };
+
+    function toggleLang() {
+      lang = lang === "en" ? "hi" : "en";
+      document.getElementById("langBtn").textContent = lang === "en" ? "हिंदी" : "English";
+      document.getElementById("heroHeading").textContent = lang === "en"
+        ? "Verified Land, Plots & Homes in Baswa, Dausa, Jaipur & Delhi NCR"
+        : "बसवा, दौसा, जयपुर और दिल्ली NCR में सत्यापित ज़मीन, प्लॉट और मकान";
+      document.getElementById("verifiedHeading").textContent = lang === "en"
+        ? "DEVIL HOUSE Verified Properties"
+        : "डेविल हाउस वेरिफाइड प्रॉपर्टीज़";
+      renderProperties();
+    }
+
+    function resetFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("typeSelect").value = "All";
+      renderProperties();
+    }
+
+    function renderProperties() {
+      var q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      var tp = document.getElementById("typeSelect").value;
+      var grid = document.getElementById("propertyGrid");
+      var out = "";
+      var count = 0;
+
+      for (var i = 0; i < listings.length; i++) {
+        var item = listings[i];
+        var title = lang === "hi" ? item.titleHi : item.titleEn;
+        var matchText = !q || title.toLowerCase().indexOf(q) !== -1 || item.loc.toLowerCase().indexOf(q) !== -1;
+        var matchType = tp === "All" || item.type === tp;
+        if (matchText && matchType) {
+          count++;
+          out +=
+            '<article class="card">' +
+              '<div>' +
+                '<div class="card-top">' +
+                  '<span class="price">' + item.price + '</span>' +
+                  (item.verified ? '<span class="badge-verified">DEVIL HOUSE Verified</span>' : '<span class="badge-shield">Zero-Spam</span>') +
+                '</div>' +
+                '<div class="card-title" style="margin-top:8px;">' + title + '</div>' +
+                '<div class="card-meta" style="margin-top:4px;">' + item.loc + '</div>' +
+              '</div>' +
+              '<div>' +
+                '<div class="card-area">' + item.area + '</div>' +
+                '<button type="button" class="btn-dark" style="width:100%; margin-top:10px;" onclick="alert('Zero-Spam Masked Callback Requested for ' + item.titleEn + '')">Request Masked Callback</button>' +
+              '</div>' +
+            '</article>';
+        }
+      }
+      document.getElementById("countText").textContent = count + " Properties";
+      grid.innerHTML = out || '<div class="card"><div class="card-title">No matching properties found.</div></div>';
+    }
+
+    function setRole(key, btn) {
+      var btns = document.querySelectorAll(".role-btn");
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+      if (btn) btn.classList.add("active");
+      document.getElementById("roleContent").textContent = roleDetails[key];
+    }
+
+    function calcEmi() {
+      var p = parseFloat(document.getElementById("loanInput").value) || 0;
+      var r = (parseFloat(document.getElementById("rateInput").value) || 0) / 12 / 100;
+      var n = (parseFloat(document.getElementById("yearInput").value) || 1) * 12;
+      var emi = r > 0 ? Math.round((p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1)) : Math.round(p / n);
+      document.getElementById("emiValue").textContent = "₹" + emi.toLocaleString("en-IN") + " / mo";
+    }
+
+    function askHarvay() {
+      var msg = (document.getElementById("chatInput").value || "").trim();
+      if (!msg) return;
+      var hr = new Date().getHours();
+      var open = hr >= 9 && hr < 18;
+      document.getElementById("chatReply").textContent = open
+        ? 'Harvay Support: Logged "' + msg + '". Our Baswa/Dausa desk will connect you with max 2–3 verified specialists.'
+        : 'Support closed, Harvay will reply at 9 AM tomorrow. Your query ("' + msg + '") is queued.';
+      document.getElementById("chatInput").value = "";
+    }
+
+    function openLegal(title) {
+      document.getElementById("legalTitle").textContent = title;
+      document.getElementById("legalModal").classList.add("open");
+    }
+    function closeLegal() {
+      document.getElementById("legalModal").classList.remove("open");
+    }
+
+    renderProperties();
+    setRole("buyer", document.querySelector(".role-btn"));
+    calcEmi();
+  </script>
+</body>
+</html>
